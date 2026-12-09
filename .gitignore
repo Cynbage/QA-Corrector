@@ -1,1 +1,16 @@
 实现智能投研问答助手与人工纠错系统.docx
+
+# Python
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 运行时数据与本地索引（注意：data/seed_docs/ 为交付语料，必须纳入版本管理）
+data/app.db
+data/index/
+data/uploads/
+
+# Node / 前端构建产物
+node_modules/
+frontend/dist/
