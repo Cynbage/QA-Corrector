@@ -693,6 +693,7 @@ def answer_question(
     asker_name: str = "陈琳（投研部员工）",
     create_ticket_on_reject: bool = True,
     llm_client: LLMClient | None = None,
+    hybrid_index: Any | None = None,
 ) -> RagAnswerResult:
     """执行受控 Agentic RAG 四阶段流水线并落库问答日志与审计日志。"""
     started = time.perf_counter()
@@ -701,7 +702,7 @@ def answer_question(
         raise ValueError("提问不能为空")
 
     parsed = parse_query_features(question, _load_known_companies(db))
-    index = get_hybrid_index()
+    index = hybrid_index or get_hybrid_index()
     hits = index.search(question, top_k=settings.retrieval_top_k)
     candidates = _load_candidates(db, hits)
 

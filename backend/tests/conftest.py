@@ -25,6 +25,7 @@ os.environ["DATA_DIR"] = str(TEST_DATA_DIR)
 os.environ["DATABASE_URL"] = (
     f"sqlite:///{(TEST_DATA_DIR / 'test_app.db').as_posix()}"
 )
+os.environ["EVAL_RESULTS_DIR"] = str(TEST_DATA_DIR / "eval_results")
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
 

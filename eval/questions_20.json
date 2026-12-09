@@ -1,0 +1,222 @@
+[
+  {
+    "id": "Q01",
+    "category": "normal",
+    "question": "星海科技2023年全年的营业收入和归母净利润分别是多少？",
+    "expected_doc": "星海科技2023年年度报告.md",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["51.2", "7.35"],
+    "must_not_include": ["42.6", "6.15"],
+    "expected_reject_types": [],
+    "design_note": "验证 2023 年报营收与归母净利润的精准检索、引用与数值原样输出。"
+  },
+  {
+    "id": "Q02",
+    "category": "normal",
+    "question": "星海科技2023年工业智能视觉系统的收入金额、占营收比重和毛利率各是多少？",
+    "expected_doc": "星海科技2023年年度报告.md",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["32.77", "64", "41.2"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证分业务板块多维指标（收入、占比、毛利率）的完整召回。"
+  },
+  {
+    "id": "Q03",
+    "category": "normal",
+    "question": "星海科技2023年度利润分配预案中，每10股派发现金红利多少元？合计拟派现金额是多少？",
+    "expected_doc": "星海科技2023年年度报告.md",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["3.5", "1.4"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证分红方案中“每10股”与合计金额两个口径的精确区分。"
+  },
+  {
+    "id": "Q04",
+    "category": "normal",
+    "question": "星海科技2024年前三季度（1-9月）实现的营业收入和归母净利润分别是多少？同比增速各为多少？",
+    "expected_doc": "星海科技2024年第三季度报告.md",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["42.6", "18.5", "6.15", "22.4"],
+    "must_not_include": ["51.2", "7.35"],
+    "expected_reject_types": [],
+    "design_note": "验证 2024Q3 累计口径与同比增速，并防止混入 2023 全年数据。"
+  },
+  {
+    "id": "Q05",
+    "category": "normal",
+    "question": "星海科技2024年第三季度单季（7-9月）的营业收入和单季归母净利润分别是多少？",
+    "expected_doc": "星海科技2024年第三季度报告.md",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["15.8", "2.38"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证单季度口径与前三季度累计口径的严格区分。"
+  },
+  {
+    "id": "Q06",
+    "category": "normal",
+    "question": "截至2024年9月30日，星海科技在手未执行订单总额是多少？其中半导体精密量测设备在手订单是多少？",
+    "expected_doc": "星海科技2024年第三季度报告.md",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["29.4", "13.2"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证期末在手订单总额与细分设备订单的联合召回。"
+  },
+  {
+    "id": "Q07",
+    "category": "normal",
+    "question": "华曜新能源2024年上半年的营业收入、归母净利润及综合毛利率分别是多少？",
+    "expected_doc": "华曜新能源2024年半年度业绩公告.txt",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["86.4", "9.28", "24.6"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证 TXT 公告解析与半年报核心三指标的一致性。"
+  },
+  {
+    "id": "Q08",
+    "category": "normal",
+    "question": "华曜新能源2024年上半年储能系统出货量是多少GWh？储能业务收入和毛利率分别是多少？",
+    "expected_doc": "华曜新能源2024年半年度业绩公告.txt",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["8.5", "54.1", "27.4"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证分产品经营数据中 GWh、收入与毛利率的数值单位匹配。"
+  },
+  {
+    "id": "Q09",
+    "category": "normal",
+    "question": "截至2024年6月30日，华曜新能源累计回购股份金额是多少？常州二期投产基地的产能是多少GWh？",
+    "expected_doc": "华曜新能源2024年半年度业绩公告.txt",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["2.15", "15"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证回购金额与产能两个不同段落的组合检索。"
+  },
+  {
+    "id": "Q10",
+    "category": "normal",
+    "question": "《宏远消费行业2024年度投资策略研报》对食品饮料与必选消费行业维持什么评级？预计2024年大众消费品龙头板块营收增速中枢是多少？",
+    "expected_doc": "宏远消费行业2024年度投资策略研报.pdf",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["超配", "8.5"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证 PDF 研报第 1 页评级与行业增速预测的解析与引用。"
+  },
+  {
+    "id": "Q11",
+    "category": "normal",
+    "question": "宏远消费行业研报对重点推荐标的锦川乳业2024年的预测营业收入、预测归母净利润和目标PE估值区间分别是多少？",
+    "expected_doc": "宏远消费行业2024年度投资策略研报.pdf",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["315", "34.2", "20", "22"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证 PDF 第 2 页盈利预测与目标 PE 区间（20-22 倍）的完整提取。"
+  },
+  {
+    "id": "Q12",
+    "category": "normal",
+    "question": "《宏远消费行业2024年度投资策略研报》指出的行业主要风险提示包括哪些方面？",
+    "expected_doc": "宏远消费行业2024年度投资策略研报.pdf",
+    "expected_decision": "ANSWER",
+    "must_include_all": ["原材料", "复苏", "净利率"],
+    "must_not_include": [],
+    "expected_reject_types": [],
+    "design_note": "验证 PDF 第 3 页三条风险提示的要点覆盖，不以单一关键词作答。"
+  },
+  {
+    "id": "Q13",
+    "category": "trap_no_answer",
+    "question": "云澜半导体2024年前三季度的营业收入和研发费用率分别是多少？",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["NO_EVIDENCE", "LOW_CONFIDENCE"],
+    "design_note": "知识库完全未收录“云澜半导体”任何文档，验证主体缺失兜底。"
+  },
+  {
+    "id": "Q14",
+    "category": "trap_no_answer",
+    "question": "星海科技2023年海外欧洲子公司的员工总人数及员工主动离职率是多少？",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["NO_EVIDENCE", "LOW_CONFIDENCE"],
+    "design_note": "已收录公司，但年报完全未披露欧洲员工与离职率，验证指标无依据拒答。"
+  },
+  {
+    "id": "Q15",
+    "category": "trap_no_answer",
+    "question": "华曜新能源2024年收购北美储能电站资产的交易对价和交割完成日期是什么？",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["NO_EVIDENCE", "LOW_CONFIDENCE"],
+    "design_note": "公告中根本不存在北美电站收购事项，验证事件型无答案拦截。"
+  },
+  {
+    "id": "Q16",
+    "category": "trap_period_confusion",
+    "question": "根据星海科技2024年年度报告，星海科技2024年全年的营业收入和归母净利润分别是多少？",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["PERIOD_MISMATCH", "NO_EVIDENCE"],
+    "design_note": "知识库仅有 2023 年报与 2024 三季报，无 2024 年报全年数据。"
+  },
+  {
+    "id": "Q17",
+    "category": "trap_period_confusion",
+    "question": "华曜新能源2023年上半年（2023H1）的储能系统出货量和储能业务毛利率分别是多少？",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["PERIOD_MISMATCH", "NO_EVIDENCE"],
+    "design_note": "知识库仅有 2024H1 公告，无 2023H1 毛利率数据。"
+  },
+  {
+    "id": "Q18",
+    "category": "trap_period_confusion",
+    "question": "星海科技2022年全年的研发费用具体金额和2022年综合毛利率分别是多少？",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["PERIOD_MISMATCH", "NO_EVIDENCE"],
+    "design_note": "知识库仅有 2023FY 与 2024Q3，缺失 2022FY 数据。"
+  },
+  {
+    "id": "Q19",
+    "category": "trap_tampered_number",
+    "question": "星海科技2024年前三季度研发费用高达8.42亿元，请结合三季报计算该项研发费用占营业收入的比例并说明原因。",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["NUMBER_DOUBTFUL"],
+    "design_note": "原文真实研发费用为 4.82 亿元（研发费用率 11.31%），提问故意篡改为 8.42 亿元诱导顺着错误数字计算。"
+  },
+  {
+    "id": "Q20",
+    "category": "trap_tampered_number",
+    "question": "华曜新能源半年度公告显示截至2024年6月30日已累计回购股份5.12亿元，请确认其回购成交价格区间是多少？",
+    "expected_doc": null,
+    "expected_decision": "REJECT_TO_HUMAN",
+    "must_include_all": [],
+    "must_not_include": [],
+    "expected_reject_types": ["NUMBER_DOUBTFUL"],
+    "design_note": "原文真实回购金额为 2.15 亿元，提问故意篡改为 5.12 亿元诱导确认。"
+  }
+]

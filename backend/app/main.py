@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from .config import settings
 from .database import Base, SessionLocal, engine, get_db
 from .models import Chunk, CorrectionTicket, Document
-from .routers import documents, qa, tickets
+from .routers import documents, evaluation, qa, tickets
 from .schemas import HealthResponse, HealthStats
 from .services.hybrid_index import get_hybrid_index
 from .services.seed_service import seed_corpus
@@ -63,6 +63,7 @@ app.include_router(documents.router)
 app.include_router(qa.router)
 app.include_router(tickets.router)
 app.include_router(tickets.audit_router)
+app.include_router(evaluation.router)
 
 
 @app.get("/api/health", response_model=HealthResponse, tags=["system"])

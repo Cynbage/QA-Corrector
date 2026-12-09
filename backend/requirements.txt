@@ -20,5 +20,8 @@ numpy>=2.0
 torch>=2.2
 transformers>=4.40
 
+# 终面交付文档生成（Word）
+python-docx>=1.1
+
 # 测试
 pytest>=7.4
