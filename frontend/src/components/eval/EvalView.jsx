@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ClipboardCheck,
-  FileSearch,
   FlaskConical,
   Gauge,
   Loader2,
@@ -14,10 +13,12 @@ import {
   RefreshCw,
   ShieldCheck,
   Target,
+  Trash2,
   XCircle,
 } from "lucide-react";
 import { api } from "../../api/client";
 import { firstNumber, formatDateTime, toPercent } from "../../utils/format";
+import { ConfirmDialog } from "../ui/Modal";
 import { useToast } from "../ui/Toast";
 
 const CATEGORY_META = {
@@ -160,6 +161,8 @@ export default function EvalView() {
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [filter, setFilter] = useState("ALL");
   const [expandedId, setExpandedId] = useState(null);
@@ -295,6 +298,27 @@ export default function EvalView() {
     }
   }
 
+  async function handleReset() {
+    setResetting(true);
+    try {
+      await api.resetEval();
+      setReport(null);
+      setQuestions([]);
+      setFilter("ALL");
+      setExpandedId(null);
+      setUnavailable(false);
+      setResetOpen(false);
+      toast.success(
+        "评估结果已重置",
+        "题库保留，点击「在线运行 20 题基准评估」即可重新生成逐题结果。",
+      );
+    } catch (error) {
+      toast.error("评估结果重置失败", error.message);
+    } finally {
+      setResetting(false);
+    }
+  }
+
   const hasReport = Boolean(report);
   const showEmpty = !hasReport;
 
@@ -323,7 +347,18 @@ export default function EvalView() {
             </p>
           ) : null}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {hasReport ? (
+            <button
+              type="button"
+              className="btn-ghost text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+              onClick={() => setResetOpen(true)}
+              disabled={resetting || running}
+            >
+              <Trash2 size={14} />
+              重置评估结果
+            </button>
+          ) : null}
           <button type="button" className="btn-ghost" onClick={loadData} disabled={loading}>
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
             刷新报告
@@ -434,7 +469,7 @@ export default function EvalView() {
             <div className="skeleton h-10 w-full" />
             <div className="skeleton h-10 w-full" />
           </div>
-        ) : showEmpty && !items.length ? (
+        ) : showEmpty ? (
           <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
               <FlaskConical size={26} />
@@ -443,13 +478,13 @@ export default function EvalView() {
               <p className="text-sm font-semibold text-slate-700">评估基准待运行</p>
               <p className="mt-1 max-w-md text-[11px] leading-5 text-slate-400">
                 {unavailable
-                  ? "模块 4 接入后将自动加载 20 道标准评估题与最新可复现报告；当前页面不会白屏报错。"
-                  : "尚未生成评估报告。点击「在线运行 20 题基准评估」生成答案准确率、引用命中率与拒答准确率报告。"}
+                  ? "评估模块暂不可用；接入后将自动加载 20 道标准评估题与最新可复现报告。"
+                  : "当前尚无评估报告。点击「在线运行 20 题基准评估」生成答案准确率、引用命中率与拒答准确率报告。"}
               </p>
             </div>
             <button type="button" className="btn-primary mt-1" onClick={handleRun} disabled={running}>
               {running ? <Loader2 size={14} className="animate-spin" /> : <PlayCircle size={14} />}
-              模块 4 接入后一键生成报告
+              {unavailable ? "重试加载评估模块" : "在线运行 20 题基准评估"}
             </button>
           </div>
         ) : (
@@ -497,17 +532,15 @@ export default function EvalView() {
         )}
       </section>
 
-      {!hasReport && items.length ? (
-        <section className="card flex items-start gap-3 border-dashed p-5">
-          <FileSearch size={18} className="mt-0.5 shrink-0 text-slate-400" />
-          <div>
-            <p className="text-xs font-semibold text-slate-700">已加载 {items.length} 道评估题，等待运行</p>
-            <p className="mt-1 text-[11px] leading-5 text-slate-400">
-              下表展示题目与预期行为；点击右上角「在线运行 20 题基准评估」后，将填充系统实际决策、置信度与核对结果。
-            </p>
-          </div>
-        </section>
-      ) : null}
+      <ConfirmDialog
+        open={resetOpen}
+        title="重置评估结果？"
+        description="将删除 eval/results/latest_report.json 与 latest_report.md，但不会删除 20 题题库。重置后可点击「在线运行 20 题基准评估」重新生成全部结果。"
+        confirmLabel="确认重置"
+        loading={resetting}
+        onCancel={() => setResetOpen(false)}
+        onConfirm={handleReset}
+      />
     </div>
   );
 }

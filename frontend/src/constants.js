@@ -4,7 +4,7 @@ export const ACTORS = [
     name: "陈琳（投研部员工）",
     short: "陈琳",
     role: "EMPLOYEE",
-    permission: "提问与查阅",
+    permission: "提问与查阅（只读）",
     accent: "sky",
   },
   {
@@ -20,7 +20,7 @@ export const ACTORS = [
     name: "王博（资深研究员）",
     short: "王博",
     role: "REVIEWER",
-    permission: "纠错与双人复核",
+    permission: "双人复核与审批协办",
     accent: "violet",
   },
   {
@@ -35,10 +35,16 @@ export const ACTORS = [
 
 export const ACTOR_STORAGE_KEY = "qa-corrector.actor.v1";
 
+/** 纠错提交权限：当前仅开放给高级行业分析师张工；员工与复核人只读。 */
+export const CORRECTION_ACTOR_ID = "analyst_zhang";
+
+export function hasCorrectionPermission(actor) {
+  return actor?.id === CORRECTION_ACTOR_ID;
+}
+
 export const VIEW_META = {
   qa: {
     title: "智能投研问答台",
-    subtitle: "受控 Agentic RAG · 三层防幻觉护栏 · 原文逐字溯源",
     nav: "智能问答",
   },
   knowledge: {

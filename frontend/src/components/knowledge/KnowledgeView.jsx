@@ -199,7 +199,7 @@ export default function KnowledgeView({ actor, refreshGlobals }) {
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           {
-            label: "馆藏文档",
+            label: "投研文档",
             value: stats.count,
             unit: "份",
             icon: Database,
@@ -409,7 +409,7 @@ export default function KnowledgeView({ actor, refreshGlobals }) {
           <div>
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-800">
               <Database size={15} className="text-slate-400" />
-              馆藏文档与权威纠错库
+              投研文档与权威纠错库
             </h3>
             <p className="mt-0.5 text-[11px] text-slate-400">
               共 {documents.length} 份文档 · 点击「查看切片」核验切片内容与来源类型

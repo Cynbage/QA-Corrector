@@ -30,6 +30,7 @@ import {
   ROLE_LABELS,
   TICKET_STATUS_META,
   TICKET_STATUS_ORDER,
+  hasCorrectionPermission,
 } from "../../constants";
 import {
   formatDateTime,
@@ -904,9 +905,11 @@ export default function TicketsView({
   const counts = data.counts || {};
   const tickets = data.tickets || [];
   const selectedTicket = detail?.ticket;
-  const canCorrect =
+  const isEditableStatus =
     selectedTicket &&
     ["OPEN_ESCALATION", "DRAFT_SAVED", "REJECTED"].includes(selectedTicket.status);
+  const canCorrect = Boolean(isEditableStatus && hasCorrectionPermission(actor));
+  const canAttemptReview = actor?.role !== "EMPLOYEE";
 
   return (
     <div className="space-y-5">
@@ -1056,12 +1059,22 @@ export default function TicketsView({
                   <OriginalEvidence detail={detail} />
 
                   {selectedTicket.status === "PENDING_REVIEW" ? (
-                    <ReviewPanel
-                      ticket={selectedTicket}
-                      actor={actor}
-                      onReviewed={handleChanged}
-                      onRefresh={() => loadDetail(selectedTicket.id)}
-                    />
+                    canAttemptReview ? (
+                      <ReviewPanel
+                        ticket={selectedTicket}
+                        actor={actor}
+                        onReviewed={handleChanged}
+                        onRefresh={() => loadDetail(selectedTicket.id)}
+                      />
+                    ) : (
+                      <section className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
+                        <Lock size={16} className="mt-0.5 shrink-0 text-amber-500" />
+                        <p className="text-[11px] leading-5 text-amber-800">
+                          当前角色无审核权限：待审核工单只能由高级行业分析师或投研风控主管复核，
+                          且提交人不能审核自己的工单。
+                        </p>
+                      </section>
+                    )
                   ) : null}
 
                   {selectedTicket.status === "APPROVED_INDEXED" ? (
@@ -1084,6 +1097,15 @@ export default function TicketsView({
                       actor={actor}
                       onSaved={handleChanged}
                     />
+                  ) : null}
+
+                  {isEditableStatus && !canCorrect ? (
+                    <section className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
+                      <Lock size={16} className="mt-0.5 shrink-0 text-amber-500" />
+                      <p className="text-[11px] leading-5 text-amber-800">
+                        当前角色为只读视图：仅高级行业分析师张工可以填写纠错、保存草稿或提交第二人审核。
+                      </p>
+                    </section>
                   ) : null}
 
                   <section className="card p-5">

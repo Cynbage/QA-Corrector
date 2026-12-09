@@ -151,7 +151,9 @@ export default function Topbar({
           </h1>
           <span className="badge bg-slate-100 text-slate-500">V1.0</span>
         </div>
-        <p className="mt-0.5 truncate text-[11px] text-slate-400">{meta.subtitle}</p>
+        {meta.subtitle ? (
+          <p className="mt-0.5 truncate text-[11px] text-slate-400">{meta.subtitle}</p>
+        ) : null}
       </div>
 
       <div className="flex items-center gap-3">
@@ -162,7 +164,7 @@ export default function Topbar({
             className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-white"
           >
             <FileStack size={13} className="text-indigo-500" />
-            馆藏
+            投研文档
             <span className="font-semibold tabular-nums text-slate-900">
               {stats?.document_count ?? "—"}
             </span>

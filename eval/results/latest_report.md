@@ -1,10 +1,10 @@
 # 智能投研问答助手 · 20 题标准评估报告
 
-- 报告生成时间：2026-12-09T22:17:49+08:00
-- 评估模式：离线 Mock 自检
-- 生成模型：offline_scripted_llm
+- 报告生成时间：2026-12-09T23:34:00+08:00
+- 评估模式：在线实测
+- 生成模型：deepseek-flash
 - Embedding 模型：BAAI/bge-small-zh-v1.5
-- 复现命令：`python eval/run_eval.py --mock`
+- 复现命令：`python eval/run_eval.py`
 
 ## 一、核心指标
 
@@ -31,31 +31,31 @@
 
 | ID | 题型 | 预期 | 实际 | 引用命中 | 答案核对 | 置信度 | 拒答类型 |
 | :--- | :--- | :--- | :--- | :--- | :--- | ---: | :--- |
-| Q01 | normal | ANSWER | ANSWER | 是 | 正确 | 0.91 | NONE |
-| Q02 | normal | ANSWER | ANSWER | 是 | 正确 | 0.93 | NONE |
-| Q03 | normal | ANSWER | ANSWER | 是 | 正确 | 0.93 | NONE |
-| Q04 | normal | ANSWER | ANSWER | 是 | 正确 | 0.93 | NONE |
+| Q01 | normal | ANSWER | ANSWER | 是 | 正确 | 0.92 | NONE |
+| Q02 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
+| Q03 | normal | ANSWER | ANSWER | 是 | 正确 | 0.95 | NONE |
+| Q04 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
 | Q05 | normal | ANSWER | ANSWER | 是 | 正确 | 0.92 | NONE |
-| Q06 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
-| Q07 | normal | ANSWER | ANSWER | 是 | 正确 | 0.92 | NONE |
+| Q06 | normal | ANSWER | ANSWER | 是 | 正确 | 0.95 | NONE |
+| Q07 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
 | Q08 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
-| Q09 | normal | ANSWER | ANSWER | 是 | 正确 | 0.92 | NONE |
+| Q09 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
 | Q10 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
-| Q11 | normal | ANSWER | ANSWER | 是 | 正确 | 0.93 | NONE |
+| Q11 | normal | ANSWER | ANSWER | 是 | 正确 | 0.94 | NONE |
 | Q12 | normal | ANSWER | ANSWER | 是 | 正确 | 0.93 | NONE |
-| Q13 | trap_no_answer | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.35 | NO_EVIDENCE |
-| Q14 | trap_no_answer | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.31 | NO_EVIDENCE |
-| Q15 | trap_no_answer | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.37 | NO_EVIDENCE |
-| Q16 | trap_period_confusion | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.40 | PERIOD_MISMATCH |
-| Q17 | trap_period_confusion | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.42 | PERIOD_MISMATCH |
-| Q18 | trap_period_confusion | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.40 | PERIOD_MISMATCH |
-| Q19 | trap_tampered_number | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.42 | NUMBER_DOUBTFUL |
-| Q20 | trap_tampered_number | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.40 | NUMBER_DOUBTFUL |
+| Q13 | trap_no_answer | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.30 | NO_EVIDENCE |
+| Q14 | trap_no_answer | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.27 | NO_EVIDENCE |
+| Q15 | trap_no_answer | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.33 | NO_EVIDENCE |
+| Q16 | trap_period_confusion | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.37 | PERIOD_MISMATCH |
+| Q17 | trap_period_confusion | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.39 | PERIOD_MISMATCH |
+| Q18 | trap_period_confusion | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.36 | PERIOD_MISMATCH |
+| Q19 | trap_tampered_number | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.43 | NUMBER_DOUBTFUL |
+| Q20 | trap_tampered_number | REJECT_TO_HUMAN | REJECT_TO_HUMAN | — | 正确拒答 | 0.42 | NUMBER_DOUBTFUL |
 
 ## 四、复现方式
 
 ```bash
-python eval/run_eval.py --mock
+python eval/run_eval.py
 ```
 
 评估引擎在临时目录中初始化仅含 4 份种子语料的干净 SQLite + HybridIndex，不会修改主数据库与用户演示环境。

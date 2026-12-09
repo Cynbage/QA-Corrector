@@ -185,5 +185,6 @@ export const api = {
 
   getEvalQuestions: () => request("/eval/questions"),
   getLatestEval: () => request("/eval/latest"),
+  resetEval: () => request("/eval/reset", { method: "POST" }),
   runEval: () => request("/eval/run", { method: "POST" }),
 };

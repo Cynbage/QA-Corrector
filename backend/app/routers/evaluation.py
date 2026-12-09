@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException
 
 from ..services.eval_service import (
+    clear_latest_report,
     load_latest_report,
     load_questions,
     run_benchmark,
@@ -27,6 +28,13 @@ def get_latest_evaluation() -> dict:
     if report is None:
         return {"has_report": False}
     return {"has_report": True, "report": report}
+
+
+@router.post("/reset")
+def reset_latest_evaluation() -> dict:
+    """删除最新评估结果，保留 20 题题库，便于重新在线运行。"""
+    clear_latest_report()
+    return {"has_report": False}
 
 
 @router.post("/run")

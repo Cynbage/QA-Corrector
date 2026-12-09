@@ -30,6 +30,20 @@ from ..services.workflow_service import (
 router = APIRouter(prefix="/api/tickets", tags=["tickets"])
 audit_router = APIRouter(prefix="/api", tags=["audit"])
 
+CORRECTION_ACTOR_ID = "analyst_zhang"
+
+
+def _ensure_correction_permission(analyst_id: str) -> None:
+    """纠错提交仅开放给高级行业分析师张工；员工与复核人只能查看。"""
+    if analyst_id != CORRECTION_ACTOR_ID:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "CORRECTION_FORBIDDEN",
+                "message": "仅高级行业分析师张工可以填写或提交纠错，当前角色为只读权限。",
+            },
+        )
+
 
 def _raise_workflow_http(exc: WorkflowError) -> NoReturn:
     raise HTTPException(status_code=exc.status_code, detail=exc.detail)
@@ -51,6 +65,7 @@ def create_ticket_from_qa(
     payload: TicketFromQaRequest,
     db: Session = Depends(get_db),
 ) -> TicketOut:
+    _ensure_correction_permission(payload.analyst_id)
     try:
         ticket = create_or_update_ticket_from_qa(db, payload)
     except WorkflowError as exc:
@@ -75,6 +90,7 @@ def correct_ticket(
     payload: TicketCorrectRequest,
     db: Session = Depends(get_db),
 ) -> TicketOut:
+    _ensure_correction_permission(payload.analyst_id)
     try:
         ticket = submit_correction_service(db, ticket_id, payload)
     except WorkflowError as exc:

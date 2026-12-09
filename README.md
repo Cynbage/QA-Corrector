@@ -195,10 +195,12 @@ npm --prefix frontend run build
 
 | 角色 ID | 姓名 | 岗位 | 权限 |
 | :--- | :--- | :--- | :--- |
-| `emp_chen` | 陈琳 | 投研部员工 | 提问与查阅 |
+| `emp_chen` | 陈琳 | 投研部员工 | 提问与查阅（只读） |
 | `analyst_zhang` | 张工 | 高级行业分析师 | 纠错与提交审核 |
-| `analyst_wang` | 王博 | 资深研究员 | 纠错与双人复核 |
+| `analyst_wang` | 王博 | 资深研究员 | 双人复核与审批协办 |
 | `reviewer_li` | 李总 | 投研风控主管 | 双人复核审批权限 |
+
+> 纠错提交权限只授予张工；陈琳只读，王博/李总负责复核。后端对纠错与复核接口均有 403 权限校验，避免只靠前端隐藏按钮。
 
 演示路径：
 
@@ -211,6 +213,36 @@ npm --prefix frontend run build
 7. 打开「全局审计账本」，按实体类型筛选，查看从拒答到入库的完整操作链路。
 
 ---
+
+### 8.1 第五份演示文档：展示切片、向量化与索引
+
+为避免改动 Spec 04 锁定的 4 份种子语料，我额外提供了一份独立的演示财报：
+
+```text
+data/sample_docs/华瑞精密2025年第一季度业绩快报.md
+```
+
+在「知识库」页上传该文件，填写：
+
+| 字段 | 值 |
+| :--- | :--- |
+| 公司 | 华瑞精密 |
+| 报告期 | 2025Q1 |
+| 文档类型 | 财务报表 |
+
+上传后页面会显示文档数、活跃切片数增长；点击「查看切片」可看到按章节切分后的切片、报告期与页码。上传成功提示会说明“已解析并写入混合索引”。也可以使用命令：
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/documents/upload ^
+  -F "file=@data/sample_docs/华瑞精密2025年第一季度业绩快报.md" ^
+  -F "company=华瑞精密" ^
+  -F "report_period=2025Q1" ^
+  -F "doc_type=financial_report"
+```
+
+> 若后端运行在 8001（本机端口冲突时的启动方式），将 URL 中的 `8000` 改为 `8001` 即可。
+
+上传后可以提问“华瑞精密2025年第一季度营业收入和归母净利润是多少？”，验证新文档已进入 Dense + BM25 混合索引。
 
 ## 9. 20 题标准评估
 
@@ -252,6 +284,8 @@ python eval/run_eval.py --mock
 - `eval/results/latest_report.json`
 - `eval/results/latest_report.md`
 
+页面上也提供「重置评估结果」按钮（`POST /api/eval/reset`）：只删除最新报告文件，保留 20 题题库，重置后可重新点击「在线运行 20 题基准评估」生成逐题结果。
+
 ### 9.4 当前报告模式
 
 `latest_report.json` 的 `mode` 字段标明数据来源：
@@ -259,7 +293,7 @@ python eval/run_eval.py --mock
 - `live`：DeepSeek 真实在线实测；
 - `offline_mock`：无 Key 环境下的离线引擎自检。
 
-本次交付环境未配置有效 `DEEPSEEK_API_KEY`，因此仓库内置的 `latest_report.json` 与两份 Word 报告为 **offline_mock 基线**（用于验证题库、隔离基线、判分公式与报告结构，不代表真实模型效果）。配置 Key 后运行默认命令即可覆盖为真实实测报告，再重新生成 Word 交付物。
+当前仓库内置报告为 **DeepSeek `deepseek-flash` 真实在线实测**（`mode=live`）：常规题答案准确率 100.0%（12/12）、引用命中率 100.0%（12/12）、陷阱题拒答率 100.0%（8/8）、全集综合准确率 100.0%。如需无 Key 环境复跑，可使用 `python eval/run_eval.py --mock`；配置 Key 后运行默认命令即可覆盖为新的真实实测报告，再重新生成 Word 交付物。
 
 ---
 
@@ -298,6 +332,7 @@ QA-Corrector/
 │  └─ requirements.txt
 ├─ data/
 │  ├─ seed_docs/           # 4 份权威种子语料
+│  ├─ sample_docs/         # 第五份演示财报（手动上传）
 │  ├─ app.db               # 运行时主库（gitignore）
 │  └─ index/               # 稠密索引（gitignore）
 ├─ eval/

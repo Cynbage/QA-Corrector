@@ -37,6 +37,7 @@ TICKET_STATUSES: tuple[str, ...] = (
     "REJECTED",
 )
 EDITABLE_STATUSES = {"OPEN_ESCALATION", "DRAFT_SAVED", "REJECTED"}
+REVIEWER_ACTOR_IDS = {"analyst_wang", "reviewer_li"}
 AUDIT_ENTITY_TYPES = ("DOCUMENT", "QA", "TICKET", "KNOWLEDGE_BASE")
 
 
@@ -373,6 +374,16 @@ def review_ticket(
             commit=True,
         )
         raise MakerCheckerViolationError()
+
+    if request.reviewer_id not in REVIEWER_ACTOR_IDS:
+        raise WorkflowError(
+            "当前角色无复核权限：审核只开放给王博或李总，且提交人不能审核自己的工单。",
+            status_code=403,
+            detail={
+                "code": "REVIEW_FORBIDDEN",
+                "message": "当前角色无复核权限：审核只开放给王博或李总。",
+            },
+        )
 
     now = utcnow()
     before = _ticket_snapshot(ticket)

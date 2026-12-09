@@ -186,6 +186,13 @@ def test_eval_api_contract(client, db, eval_workdir, monkeypatch):
     assert latest_payload["has_report"] is True
     assert latest_payload["report"]["report_id"] == payload["report"]["report_id"]
 
+    reset = client.post("/api/eval/reset")
+    assert reset.status_code == 200
+    assert reset.json() == {"has_report": False}
+    assert not (results_dir / "latest_report.json").exists()
+    assert not (results_dir / "latest_report.md").exists()
+    assert client.get("/api/eval/latest").json() == {"has_report": False}
+
 
 def test_eval_run_returns_503_without_api_key(client, eval_workdir, monkeypatch):
     monkeypatch.setenv("EVAL_RESULTS_DIR", str(eval_workdir / "no-key-results"))

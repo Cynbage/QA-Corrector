@@ -73,7 +73,7 @@ SYSTEM_PROMPT = """你是理财公司内部严谨的合规投研问答与风控�
   "numeric_check_passed": true 或 false,
   "cited_chunk_ids": ["实际引用的 chunk_id 列表，拒答时若参考了某跨期/冲突原文做对比也可附上或置空"],
   "guardrail_reason": "简明一句话说明核验依据（如：报告期2024Q3匹配且数字逐字核验一致；或：提问询问2024年全年年报，但知识库仅有2024Q3及2023年报，触发跨期混淆拦截）",
-  "answer": "当 decision=ANSWER 时给出专业、准确、条理清晰的投研回答；当 decision=REJECT_TO_HUMAN 时明确声明【无法直接给出结论，已转交投研分析师人工处理】并清晰说明具体拒答原因（如知识库暂无该主体/指标依据、报告期跨期缺失、或提问所涉数字与馆藏原文不符存疑）。"
+  "answer": "当 decision=ANSWER 时给出专业、准确、条理清晰的投研回答；当 decision=REJECT_TO_HUMAN 时明确声明【无法直接给出结论，已转交投研分析师人工处理】并清晰说明具体拒答原因（如知识库暂无该主体/指标依据、报告期跨期缺失、或提问所涉数字与投研文档原文不符存疑）。"
 }"""
 
 REJECTION_HEADER = "【无法直接给出结论，已转交投研分析师人工处理】"
@@ -573,7 +573,7 @@ def _compose_rejection(reason_type: str, reason: str, original_answer: str = "")
     detail_by_reason = {
         "NO_EVIDENCE": "知识库中未检索到与提问主体/指标相匹配的原文依据。",
         "PERIOD_MISMATCH": "提问要求的报告期与检索证据的实际报告期不一致，不能以其他报告期数据替代。",
-        "NUMBER_DOUBTFUL": "提问或回答中的数值无法在馆藏原文中逐字溯源，存在数字篡改或张冠李戴风险。",
+        "NUMBER_DOUBTFUL": "提问或回答中的数值无法在投研文档原文中逐字溯源，存在数字篡改或张冠李戴风险。",
         "LOW_CONFIDENCE": "检索证据与生成结果的综合置信度不足，无法给出可靠结论。",
     }
     body = f"{REJECTION_HEADER}{detail_by_reason.get(reason_type, '')}"
@@ -958,7 +958,7 @@ def answer_question(
             )
 
     # 数字篡改风险优先级高于其他拒答原因：即使大模型选择了其他红线，
-    # 只要提问预设数字与馆藏原文不符，也统一归类为 NUMBER_DOUBTFUL。
+    # 只要提问预设数字与投研文档原文不符，也统一归类为 NUMBER_DOUBTFUL。
     if (
         decision == "REJECT_TO_HUMAN"
         and claim_mismatch

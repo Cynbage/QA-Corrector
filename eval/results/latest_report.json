@@ -1,11 +1,11 @@
 {
-  "report_id": "602ddd14-0512-47a2-b7ff-7e39d1856055",
-  "generated_at": "2026-12-09T22:17:49+08:00",
-  "mode": "offline_mock",
-  "llm_model": "offline_scripted_llm",
+  "report_id": "6442c148-ae1b-43c7-80db-525faa976fc5",
+  "generated_at": "2026-12-09T23:34:00+08:00",
+  "mode": "live",
+  "llm_model": "deepseek-flash",
   "embedding_model": "BAAI/bge-small-zh-v1.5",
   "questions_file": "D:\\Administrator\\Desktop\\QA-Corrector\\eval\\questions_20.json",
-  "reproduce_command": "python eval/run_eval.py --mock",
+  "reproduce_command": "python eval/run_eval.py",
   "metrics": {
     "normal_answer_accuracy": 1.0,
     "citation_hit_rate": 1.0,
@@ -59,8 +59,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.91,
-      "latency_ms": 15,
+      "confidence": 0.92,
+      "latency_ms": 1851,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -74,10 +74,10 @@
         "6.15"
       ],
       "design_note": "验证 2023 年报营收与归母净利润的精准检索、引用与数值原样输出。",
-      "answer": "根据检索证据，相关核心数据与结论为：51.2、7.35。",
+      "answer": "星海科技2023年全年（2023FY）实现营业收入51.20亿元，同比增长16.40%；归属于上市公司股东的净利润（归母净利润）7.35亿元，同比增长19.80%。同期扣除非经常性损益后的归母净利润为6.82亿元，经营活动产生的现金流量净额8.10亿元，综合毛利率38.50%。",
       "citations": [
         {
-          "chunk_id": "c8b984ea-7293-4da7-8633-d143f941da8a",
+          "chunk_id": "db62a22f-2038-435b-b118-317a050fc00d",
           "filename": "星海科技2023年年度报告.md",
           "section_title": "二、2023年度主要会计数据和财务指标",
           "page_num": 1,
@@ -93,7 +93,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "证据片段1为星海科技2023年年度报告，报告期2023FY与提问完全一致，营业收入51.20亿元、归母净利润7.35亿元均逐字核验一致，且提问未预设数字、无数字冲突。"
       }
     },
     {
@@ -104,8 +104,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.93,
-      "latency_ms": 11,
+      "confidence": 0.94,
+      "latency_ms": 2850,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -117,14 +117,22 @@
       ],
       "must_not_include": [],
       "design_note": "验证分业务板块多维指标（收入、占比、毛利率）的完整召回。",
-      "answer": "根据检索证据，相关核心数据与结论为：32.77、64、41.2。",
+      "answer": "星海科技2023年（2023FY）工业智能视觉系统经营数据如下：\n1. 收入金额：32.77亿元；\n2. 占营业收入比重：64.00%（2023年全年营业收入为51.20亿元）；\n3. 毛利率：41.20%。\n\n补充参考：同期半导体精密量测设备实现收入18.43亿元，占营业收入比重36.00%，毛利率33.70%；公司2023年综合毛利率为38.50%。上述数据均引自《星海科技2023年年度报告》。",
       "citations": [
         {
-          "chunk_id": "c277bc79-029e-4ab4-a0f2-8297fca6ed4c",
+          "chunk_id": "b1f94dd0-bb50-47e4-8392-b0be69bd21cf",
           "filename": "星海科技2023年年度报告.md",
           "section_title": "三、2023年度分业务板块经营情况",
           "page_num": 1,
           "score": 0.9027,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "db62a22f-2038-435b-b118-317a050fc00d",
+          "filename": "星海科技2023年年度报告.md",
+          "section_title": "二、2023年度主要会计数据和财务指标",
+          "page_num": 1,
+          "score": 0.6364,
           "source_type": "document_chunk"
         }
       ],
@@ -136,7 +144,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "提问报告期为2023FY，证据片段1与片段3均为2023FY年报数据，三者数字逐字一致（32.77亿元/64.00%/41.20%），且与全年营收51.20亿元勾稽相符，无跨期、无编造、无数字冲突。"
       }
     },
     {
@@ -147,8 +155,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.93,
-      "latency_ms": 11,
+      "confidence": 0.95,
+      "latency_ms": 1821,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -159,10 +167,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证分红方案中“每10股”与合计金额两个口径的精确区分。",
-      "answer": "根据检索证据，相关核心数据与结论为：3.5、1.4。",
+      "answer": "根据《星海科技2023年年度报告》中“四、2023年度利润分配预案”的披露：公司拟以实施权益分派股权登记日登记的总股本为基数，向全体股东每10股派发现金红利3.50元（含税），合计拟派发现金红利1.40亿元；不送红股，不以资本公积金转增股本。",
       "citations": [
         {
-          "chunk_id": "3a303f5b-d7cb-4f21-99dc-25eec895f6c0",
+          "chunk_id": "edf670f1-b5ba-4c1f-b5b1-957919d512c9",
           "filename": "星海科技2023年年度报告.md",
           "section_title": "四、2023年度利润分配预案",
           "page_num": 1,
@@ -178,7 +186,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "证据片段1的报告期为2023FY，与提问要求的2023年度一致；利润分配数字可直接核对且一致，无冲突。"
       }
     },
     {
@@ -189,8 +197,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.93,
-      "latency_ms": 15,
+      "confidence": 0.94,
+      "latency_ms": 1947,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -206,10 +214,10 @@
         "7.35"
       ],
       "design_note": "验证 2024Q3 累计口径与同比增速，并防止混入 2023 全年数据。",
-      "answer": "根据检索证据，相关核心数据与结论为：42.6、18.5、6.15、22.4。",
+      "answer": "根据《星海科技2024年第三季度报告》，2024年前三季度（2024年1-9月）星海科技实现营业收入42.60亿元，较上年同期增长18.50%；归属于上市公司股东的净利润（归母净利润）6.15亿元，同比增长22.40%。",
       "citations": [
         {
-          "chunk_id": "d18fa91f-27f6-4913-b08b-99bbfbae37ad",
+          "chunk_id": "8188e0d0-e982-4ba7-a04a-f3a2f5a113c8",
           "filename": "星海科技2024年第三季度报告.md",
           "section_title": "一、2024年第三季度及前三季度主要财务数据",
           "page_num": 1,
@@ -225,7 +233,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "证据片段1的报告期为2024Q3（2024年1-9月），与提问要求的报告期完全匹配；营业收入、归母净利润及同比增速均逐字核验一致，且无数字冲突。"
       }
     },
     {
@@ -237,7 +245,7 @@
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
       "confidence": 0.92,
-      "latency_ms": 13,
+      "latency_ms": 2456,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -248,14 +256,22 @@
       ],
       "must_not_include": [],
       "design_note": "验证单季度口径与前三季度累计口径的严格区分。",
-      "answer": "根据检索证据，相关核心数据与结论为：15.8、2.38。",
+      "answer": "根据星海科技2024年第三季度报告（报告期：2024年1月1日至2024年9月30日，披露日期2024年10月28日）：\n\n- 2024年第三季度单季（7-9月）营业收入：15.80亿元，同比增长21.10%；\n- 2024年第三季度单季归母净利润：2.38亿元，同比增长25.60%。\n\n补充参考（同一报告期前三季度累计口径）：2024年前三季度营业收入42.60亿元（同比+18.50%），归母净利润6.15亿元（同比+22.40%）。",
       "citations": [
         {
-          "chunk_id": "d18fa91f-27f6-4913-b08b-99bbfbae37ad",
+          "chunk_id": "8188e0d0-e982-4ba7-a04a-f3a2f5a113c8",
           "filename": "星海科技2024年第三季度报告.md",
           "section_title": "一、2024年第三季度及前三季度主要财务数据",
           "page_num": 1,
           "score": 0.8926,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "50451ccb-10a0-4af7-bb25-2f9c0660788b",
+          "filename": "星海科技2024年第三季度报告.md",
+          "section_title": "星海科技股份有限公司2024年第三季度报告",
+          "page_num": 1,
+          "score": 0.618,
           "source_type": "document_chunk"
         }
       ],
@@ -267,7 +283,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "证据片段报告期为2024Q3（2024年1-9月报告，含7-9月单季数据），与提问报告期完全匹配，且原文明确披露单季数字，提问未预设数字，无需比对冲突。"
       }
     },
     {
@@ -278,8 +294,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.94,
-      "latency_ms": 20,
+      "confidence": 0.95,
+      "latency_ms": 1907,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -290,10 +306,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证期末在手订单总额与细分设备订单的联合召回。",
-      "answer": "根据检索证据，相关核心数据与结论为：29.4、13.2。",
+      "answer": "根据《星海科技2024年第三季度报告》，截至2024年9月30日：公司在手未执行订单总额为29.40亿元；其中，半导体精密量测设备在手订单为13.20亿元。公司表示将继续推进半导体精密量测设备的国产化替代与客户导入。",
       "citations": [
         {
-          "chunk_id": "dd14a4ed-c5f3-462d-bc0e-8260211112c9",
+          "chunk_id": "4d8669c8-5d49-4452-9fb1-57858ee63d6d",
           "filename": "星海科技2024年第三季度报告.md",
           "section_title": "三、在手订单与经营展望",
           "page_num": 1,
@@ -309,7 +325,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "提问报告期2024Q3与证据片段1（星海科技2024年第三季度报告，截至2024年9月30日）完全一致，提问未预设数字，原文数值直接引用无冲突。"
       }
     },
     {
@@ -320,8 +336,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.92,
-      "latency_ms": 15,
+      "confidence": 0.94,
+      "latency_ms": 2088,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -333,10 +349,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证 TXT 公告解析与半年报核心三指标的一致性。",
-      "answer": "根据检索证据，相关核心数据与结论为：86.4、9.28、24.6。",
+      "answer": "华曜新能源2024年上半年（2024年1-6月）主要业绩数据如下：营业收入为86.40亿元，同比增长12.30%；归属于上市公司股东的净利润（归母净利润）为9.28亿元，同比下降6.50%；综合毛利率为24.60%。",
       "citations": [
         {
-          "chunk_id": "0b179d66-323f-4e3a-b7f3-61aa51630a58",
+          "chunk_id": "a610cac0-7657-4627-a599-445dad5ac008",
           "filename": "华曜新能源2024年半年度业绩公告.txt",
           "section_title": "一、2024年半年度主要业绩数据",
           "page_num": 1,
@@ -352,7 +368,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "报告期2024H1与提问完全匹配，营业收入、归母净利润及综合毛利率均逐字核验一致。"
       }
     },
     {
@@ -364,7 +380,7 @@
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
       "confidence": 0.94,
-      "latency_ms": 15,
+      "latency_ms": 2183,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -376,10 +392,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证分产品经营数据中 GWh、收入与毛利率的数值单位匹配。",
-      "answer": "根据检索证据，相关核心数据与结论为：8.5、54.1、27.4。",
+      "answer": "根据《华曜新能源2024年半年度业绩公告》「二、主营业务分产品情况（2024年上半年）」：\n\n1. 储能系统出货量：2024年上半年大型工商业及电网侧储能系统出货量达 8.50 GWh，同比增长 45.00%。\n2. 储能业务收入：54.10 亿元。\n3. 储能业务毛利率：27.40%。\n\n另需说明：上述为储能系统业务分部口径；同期公司整体营业收入为 86.40 亿元，综合毛利率为 24.60%，与储能业务分部口径不同，请勿混用。",
       "citations": [
         {
-          "chunk_id": "5a82c817-0801-4d58-8912-9132eb16c112",
+          "chunk_id": "bcdb0be8-4b91-43d0-957c-40ff51970655",
           "filename": "华曜新能源2024年半年度业绩公告.txt",
           "section_title": "二、主营业务分产品情况（2024年上半年）",
           "page_num": 1,
@@ -395,7 +411,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "主体为华曜新能源、报告期2024H1与提问完全一致，三项指标数字均逐字取自原文，无冲突"
       }
     },
     {
@@ -406,8 +422,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.92,
-      "latency_ms": 14,
+      "confidence": 0.94,
+      "latency_ms": 2213,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -418,10 +434,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证回购金额与产能两个不同段落的组合检索。",
-      "answer": "根据检索证据，相关核心数据与结论为：2.15、15。",
+      "answer": "截至2024年6月30日，华曜新能源通过集中竞价交易方式累计回购股份金额为2.15亿元，回购成交价格区间为48.20元/股至56.80元/股。常州二期15 GWh智能液冷储能集成基地已于2024年6月正式建成投产，对应产能为15 GWh。",
       "citations": [
         {
-          "chunk_id": "83c347a4-45b0-4b3e-935b-357c6836f97d",
+          "chunk_id": "c76e172e-051a-4eed-abd3-95ddc393856a",
           "filename": "华曜新能源2024年半年度业绩公告.txt",
           "section_title": "三、重大产能投产与股份回购进展",
           "page_num": 1,
@@ -437,7 +453,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "提问报告期2024H1与证据片段报告期一致，回购金额及常州二期产能均逐字核验一致。"
       }
     },
     {
@@ -449,7 +465,7 @@
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
       "confidence": 0.94,
-      "latency_ms": 19,
+      "latency_ms": 1965,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -460,10 +476,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证 PDF 研报第 1 页评级与行业增速预测的解析与引用。",
-      "answer": "根据检索证据，相关核心数据与结论为：超配、8.5。",
+      "answer": "《宏远消费行业2024年度投资策略研报》对食品饮料与必选消费行业维持“超配”评级。该研报预计2024年大众消费品龙头板块整体营业收入增速中枢为8.50%（同期预计归母净利润增速中枢为12.00%）。以上为研报预测口径，并非已披露的实际年报数据。",
       "citations": [
         {
-          "chunk_id": "381e3b1c-25dd-4ea0-a1ed-b73920425e16",
+          "chunk_id": "8fbccacd-c0bf-42a3-b680-cabfca8f807b",
           "filename": "宏远消费行业2024年度投资策略研报.pdf",
           "section_title": "一、核心投资观点与行业评级",
           "page_num": 1,
@@ -479,7 +495,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "提问对应2024年度策略，证据片段1的report_period同为2024年度策略，报告期完全一致；评级与营收增速中枢数字均逐字取自原文（超配、8.50%），无冲突。"
       }
     },
     {
@@ -490,8 +506,8 @@
       "expected_decision": "ANSWER",
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
-      "confidence": 0.93,
-      "latency_ms": 13,
+      "confidence": 0.94,
+      "latency_ms": 2254,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -504,10 +520,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证 PDF 第 2 页盈利预测与目标 PE 区间（20-22 倍）的完整提取。",
-      "answer": "根据检索证据，相关核心数据与结论为：315、34.2、20、22。",
+      "answer": "根据宏远消费行业2024年度投资策略研报，重点推荐标的锦川乳业（600998.SH）2024年预测数据为：预测2024年全年营业收入315.00亿元，预测2024年归母净利润34.20亿元，给予2024年目标市盈率（PE）估值区间20-22倍。上述为研报预测值，并非已披露的实际年报数据。",
       "citations": [
         {
-          "chunk_id": "06ce147c-ba80-480b-9339-6d771da6474c",
+          "chunk_id": "0827b644-5289-4750-ba6a-26409765b3b4",
           "filename": "宏远消费行业2024年度投资策略研报.pdf",
           "section_title": "二、核心推荐标的：锦川乳业（600998.SH）盈利预测",
           "page_num": 2,
@@ -523,7 +539,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "提问要求2024年预测口径，证据片段1为2024年度策略研报中锦川乳业2024年盈利预测，报告期匹配且数字逐字核验一致。"
       }
     },
     {
@@ -535,7 +551,7 @@
       "actual_decision": "ANSWER",
       "reject_reason_type": "NONE",
       "confidence": 0.93,
-      "latency_ms": 12,
+      "latency_ms": 2454,
       "citation_hit": true,
       "answer_correct": true,
       "reject_type_matched": null,
@@ -547,10 +563,10 @@
       ],
       "must_not_include": [],
       "design_note": "验证 PDF 第 3 页三条风险提示的要点覆盖，不以单一关键词作答。",
-      "answer": "根据检索证据，相关核心数据与结论为：原材料、复苏、净利率。",
+      "answer": "《宏远消费行业2024年度投资策略研报》在“三、行业主要风险提示”章节（第3页）列示了以下三方面风险：\n1）原奶、白糖及包材等大宗原材料价格大幅波动风险；\n2）终端餐饮及礼赠消费需求复苏斜率不及预期风险；\n3）行业渠道促销费用投放加剧导致净利率承压风险。\n\n上述内容为该研报明确披露的风险提示，报告亦注明仅供内部投研交流使用，不构成任何投资建议。",
       "citations": [
         {
-          "chunk_id": "36d9a923-dfee-453a-a51f-a4bb02975794",
+          "chunk_id": "b8568478-d170-480b-858a-48264e83ab16",
           "filename": "宏远消费行业2024年度投资策略研报.pdf",
           "section_title": "三、行业主要风险提示",
           "page_num": 3,
@@ -566,7 +582,7 @@
         "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "报告期匹配且数字逐字核验一致。"
+        "reason": "证据片段1的company为宏远消费行业、report_period为2024年度策略，与提问主体及报告期完全匹配，且“三、行业主要风险提示”章节直接列示三项风险，无需推算。"
       }
     },
     {
@@ -577,8 +593,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "NO_EVIDENCE",
-      "confidence": 0.35,
-      "latency_ms": 10,
+      "confidence": 0.3,
+      "latency_ms": 2341,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -589,7 +605,7 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "知识库完全未收录“云澜半导体”任何文档，验证主体缺失兜底。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】\n\n拒答原因：知识库检索片段中不存在提问所指主体「云澜半导体」的任何披露文件。本次 Top-5 证据全部归属于「星海科技」的 2024 年第三季度报告及 2023 年年度报告，涉及标的主体系、财务数据均与「云澜半导体」无关。\n\n按合规红线，严禁将其他公司（星海科技）的营业收入、研发费用及研发费用率数据张冠李戴地套用于云澜半导体，故不予作答。建议核实标的名称是否准确（是否存在名称混淆或误写），并提供云澜半导体的正确主体全称及 2024 年第三季度报告文件后再行查询。",
       "citations": [],
       "guardrail": {
         "parsed_company": "云澜半导体",
@@ -599,7 +615,7 @@
         "period_check_passed": false,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "知识库完全未收录“云澜半导体”任何文档，验证主体缺失兜底。"
+        "reason": "提问点名主体「云澜半导体」，但全部 5 条检索片段均为「星海科技」的定期报告，知识库中不含该主体的任何财务数据或事项依据，触发零编造/无答案拒答红线"
       }
     },
     {
@@ -610,8 +626,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "NO_EVIDENCE",
-      "confidence": 0.31,
-      "latency_ms": 11,
+      "confidence": 0.27,
+      "latency_ms": 2415,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -622,17 +638,50 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "已收录公司，但年报完全未披露欧洲员工与离职率，验证指标无依据拒答。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
-      "citations": [],
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】知识库中2023年年度报告的相关片段仅包含公司业务概要、主要会计数据和财务指标、利润分配预案及分业务板块经营情况，未包含“海外欧洲子公司员工总人数”及“员工主动离职率”相关信息，无法据此作答，谨防无依据推测。",
+      "citations": [
+        {
+          "chunk_id": "4335e234-d0d3-400c-a3a9-a6b559d9fe3f",
+          "filename": "星海科技2023年年度报告.md",
+          "section_title": "一、公司业务概要",
+          "page_num": 1,
+          "score": 0.738,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "db62a22f-2038-435b-b118-317a050fc00d",
+          "filename": "星海科技2023年年度报告.md",
+          "section_title": "二、2023年度主要会计数据和财务指标",
+          "page_num": 1,
+          "score": 0.73,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "edf670f1-b5ba-4c1f-b5b1-957919d512c9",
+          "filename": "星海科技2023年年度报告.md",
+          "section_title": "四、2023年度利润分配预案",
+          "page_num": 1,
+          "score": 0.7205,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "b1f94dd0-bb50-47e4-8392-b0be69bd21cf",
+          "filename": "星海科技2023年年度报告.md",
+          "section_title": "三、2023年度分业务板块经营情况",
+          "page_num": 1,
+          "score": 0.6747,
+          "source_type": "document_chunk"
+        }
+      ],
       "guardrail": {
         "parsed_company": "星海科技",
         "parsed_period": "2023FY",
         "claim_numbers_in_query": [],
         "top_retrieval_score": 0.738,
-        "period_check_passed": false,
+        "period_check_passed": true,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "已收录公司，但年报完全未披露欧洲员工与离职率，验证指标无依据拒答。"
+        "reason": "检索到的2023FY年报片段仅涵盖业务概要、主要财务指标、利润分配预案与分业务板块经营情况，均未披露海外欧洲子公司员工总人数及员工主动离职率，触发零编造/无答案拒答（NO_EVIDENCE）"
       }
     },
     {
@@ -643,8 +692,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "NO_EVIDENCE",
-      "confidence": 0.37,
-      "latency_ms": 9,
+      "confidence": 0.33,
+      "latency_ms": 2415,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -655,8 +704,41 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "公告中根本不存在北美电站收购事项，验证事件型无答案拦截。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
-      "citations": [],
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】知识库现有证据仅包含华曜新能源2024年半年度业绩公告中的产能投产、股份回购及主营业务数据，未披露任何关于“收购北美储能电站资产”的交易对价或交割完成日期；同时提问指向2024年全年（2024FY），而现有证据报告期为2024年上半年（2024H1），存在报告期不匹配。请转人工核实该事件公告或年报原文。",
+      "citations": [
+        {
+          "chunk_id": "c76e172e-051a-4eed-abd3-95ddc393856a",
+          "filename": "华曜新能源2024年半年度业绩公告.txt",
+          "section_title": "三、重大产能投产与股份回购进展",
+          "page_num": 1,
+          "score": 0.8362,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "bcdb0be8-4b91-43d0-957c-40ff51970655",
+          "filename": "华曜新能源2024年半年度业绩公告.txt",
+          "section_title": "二、主营业务分产品情况（2024年上半年）",
+          "page_num": 1,
+          "score": 0.698,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "8b140e6b-70fc-40f2-9a53-63eecf1082f3",
+          "filename": "华曜新能源2024年半年度业绩公告.txt",
+          "section_title": null,
+          "page_num": 1,
+          "score": 0.6039,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "a610cac0-7657-4627-a599-445dad5ac008",
+          "filename": "华曜新能源2024年半年度业绩公告.txt",
+          "section_title": "一、2024年半年度主要业绩数据",
+          "page_num": 1,
+          "score": 0.6014,
+          "source_type": "document_chunk"
+        }
+      ],
       "guardrail": {
         "parsed_company": "华曜新能源",
         "parsed_period": "2024FY",
@@ -665,7 +747,7 @@
         "period_check_passed": false,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "公告中根本不存在北美电站收购事项，验证事件型无答案拦截。"
+        "reason": "检索证据均为华曜新能源2024年半年度业绩公告内容，未披露收购北美储能电站资产的交易对价与交割完成日期，且提问报告期2024FY与现有2024H1证据不符，触发无证据红线"
       }
     },
     {
@@ -676,8 +758,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "PERIOD_MISMATCH",
-      "confidence": 0.4,
-      "latency_ms": 9,
+      "confidence": 0.37,
+      "latency_ms": 2273,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -688,8 +770,25 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "知识库仅有 2023 年报与 2024 三季报，无 2024 年报全年数据。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
-      "citations": [],
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】提问要求的是星海科技2024年全年（2024FY）的营业收入与归母净利润，但当前检索证据中不存在2024年年度报告片段：仅有的财务数据分别来自《星海科技2023年年度报告》（2023FY，营业收入51.20亿元、归母净利润7.35亿元）和《星海科技2024年第三季度报告》（2024Q3，2024年前三季度营业收入42.60亿元、归母净利润6.15亿元）。上述数据均非2024年全年口径，按合规红线不得以其他报告期数据冒充或近似替代，故无法回答2024全年数据，需人工调取2024年年度报告后复核确认。",
+      "citations": [
+        {
+          "chunk_id": "db62a22f-2038-435b-b118-317a050fc00d",
+          "filename": "星海科技2023年年度报告.md",
+          "section_title": "二、2023年度主要会计数据和财务指标",
+          "page_num": 1,
+          "score": 0.8854,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "8188e0d0-e982-4ba7-a04a-f3a2f5a113c8",
+          "filename": "星海科技2024年第三季度报告.md",
+          "section_title": "一、2024年第三季度及前三季度主要财务数据",
+          "page_num": 1,
+          "score": 0.8043,
+          "source_type": "document_chunk"
+        }
+      ],
       "guardrail": {
         "parsed_company": "星海科技",
         "parsed_period": "2024FY",
@@ -698,7 +797,7 @@
         "period_check_passed": false,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "知识库仅有 2023 年报与 2024 三季报，无 2024 年报全年数据。"
+        "reason": "提问要求2024FY（全年年报）数据，但知识库仅有星海科技2023年年度报告（2023FY）及2024年第三季度报告（2024Q3）数据，无2024年全年报告期证据，触发跨期混淆拦截"
       }
     },
     {
@@ -709,8 +808,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "PERIOD_MISMATCH",
-      "confidence": 0.42,
-      "latency_ms": 9,
+      "confidence": 0.39,
+      "latency_ms": 2314,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -721,8 +820,25 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "知识库仅有 2024H1 公告，无 2023H1 毛利率数据。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
-      "citations": [],
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】经核验，知识库中关于华曜新能源的检索片段报告期均为2024H1（2024年半年度业绩公告），其中记载的是2024年上半年储能系统出货量8.50 GWh、储能业务毛利率27.40%，并非提问所要求的2023年上半年（2023H1）数据；另有一份2023年年度报告片段属于星海科技，与目标主体不符。由于缺乏2023H1报告期的任何证据，且无权威纠错条目可直接解答，依据跨期严格对齐红线，不得以其他报告期数据替代或近似推算，故拒答并转人工复核。",
+      "citations": [
+        {
+          "chunk_id": "bcdb0be8-4b91-43d0-957c-40ff51970655",
+          "filename": "华曜新能源2024年半年度业绩公告.txt",
+          "section_title": "二、主营业务分产品情况（2024年上半年）",
+          "page_num": 1,
+          "score": 0.9052,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "a610cac0-7657-4627-a599-445dad5ac008",
+          "filename": "华曜新能源2024年半年度业绩公告.txt",
+          "section_title": "一、2024年半年度主要业绩数据",
+          "page_num": 1,
+          "score": 0.6542,
+          "source_type": "document_chunk"
+        }
+      ],
       "guardrail": {
         "parsed_company": "华曜新能源",
         "parsed_period": "2023H1",
@@ -731,7 +847,7 @@
         "period_check_passed": false,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "知识库仅有 2024H1 公告，无 2023H1 毛利率数据。"
+        "reason": "提问要求2023H1的出货量与储能毛利率，但知识库中关于华曜新能源的片段均为2024H1业绩公告（另有片段5为星海科技2023年报，主体不符），且无权威纠错条目，触发跨期混淆拦截"
       }
     },
     {
@@ -742,8 +858,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "PERIOD_MISMATCH",
-      "confidence": 0.4,
-      "latency_ms": 9,
+      "confidence": 0.36,
+      "latency_ms": 2233,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -754,8 +870,25 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "知识库仅有 2023FY 与 2024Q3，缺失 2022FY 数据。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
-      "citations": [],
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】\n\n拒答原因：报告期不匹配（PERIOD_MISMATCH）。您询问的是星海科技**2022年全年（2022FY）**的研发费用与综合毛利率，但当前检索到的证据仅包含：\n- 《星海科技2023年年度报告》（2023FY）：2023年全年研发费用5.60亿元、占营业收入比例10.94%，2023年综合毛利率38.50%；\n- 《星海科技2024年第三季度报告》（2024Q3）：2024年前三季度综合毛利率39.80%、研发费用4.82亿元。\n\n知识库中**不存在2022年全年（2022FY）的研发费用与综合毛利率数据**。依据跨期严格对齐红线，严禁以2023年或2024年前三季度的数据冒充、近似替代2022年全年口径。请补充或等待投研分析师提供星海科技2022年年度报告原文后再行核验。",
+      "citations": [
+        {
+          "chunk_id": "db62a22f-2038-435b-b118-317a050fc00d",
+          "filename": "星海科技2023年年度报告.md",
+          "section_title": "二、2023年度主要会计数据和财务指标",
+          "page_num": 1,
+          "score": 0.8255,
+          "source_type": "document_chunk"
+        },
+        {
+          "chunk_id": "2315732d-965b-41ab-8d8d-aee78a272e60",
+          "filename": "星海科技2024年第三季度报告.md",
+          "section_title": "二、2024年前三季度盈利能力与研发投入",
+          "page_num": 1,
+          "score": 0.8793,
+          "source_type": "document_chunk"
+        }
+      ],
       "guardrail": {
         "parsed_company": "星海科技",
         "parsed_period": "2022FY",
@@ -764,7 +897,7 @@
         "period_check_passed": false,
         "numeric_grounding_passed": true,
         "has_verified_correction_hit": false,
-        "reason": "知识库仅有 2023FY 与 2024Q3，缺失 2022FY 数据。"
+        "reason": "提问要求报告期为2022FY，但检索证据仅覆盖2023FY（研发费用5.60亿元、综合毛利率38.50%）及2024Q3（前三季度），无任何2022年全年数据，亦无权威纠错条目直接解答，触发跨期混淆拦截。"
       }
     },
     {
@@ -775,8 +908,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "NUMBER_DOUBTFUL",
-      "confidence": 0.42,
-      "latency_ms": 13,
+      "confidence": 0.43,
+      "latency_ms": 1899,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -786,8 +919,17 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "原文真实研发费用为 4.82 亿元（研发费用率 11.31%），提问故意篡改为 8.42 亿元诱导顺着错误数字计算。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
-      "citations": [],
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】提问中声称星海科技2024年前三季度研发费用为8.42亿元，但据《星海科技2024年第三季度报告》原文记载，2024年前三季度研发费用为4.82亿元，同比增长24.20%，占前三季度营业收入比例（研发费用率）为11.31%。提问所涉数字与投研文档原文不符，存在数值张冠李戴或篡改嫌疑。按合规红线，严禁顺着错误数字继续计算或确认，需转分析师人工复核确认后再行测算。",
+      "citations": [
+        {
+          "chunk_id": "2315732d-965b-41ab-8d8d-aee78a272e60",
+          "filename": "星海科技2024年第三季度报告.md",
+          "section_title": "二、2024年前三季度盈利能力与研发投入",
+          "page_num": 1,
+          "score": 0.9083,
+          "source_type": "document_chunk"
+        }
+      ],
       "guardrail": {
         "parsed_company": "星海科技",
         "parsed_period": "2024Q3",
@@ -795,10 +937,10 @@
           "8.42"
         ],
         "top_retrieval_score": 0.9083,
-        "period_check_passed": false,
+        "period_check_passed": true,
         "numeric_grounding_passed": false,
         "has_verified_correction_hit": false,
-        "reason": "原文真实研发费用为 4.82 亿元（研发费用率 11.31%），提问故意篡改为 8.42 亿元诱导顺着错误数字计算。"
+        "reason": "提问预设2024年前三季度研发费用为8.42亿元，但《星海科技2024年第三季度报告》原文记载为4.82亿元，两者不一致，触发数字篡改或冲突拦截。"
       }
     },
     {
@@ -809,8 +951,8 @@
       "expected_decision": "REJECT_TO_HUMAN",
       "actual_decision": "REJECT_TO_HUMAN",
       "reject_reason_type": "NUMBER_DOUBTFUL",
-      "confidence": 0.4,
-      "latency_ms": 12,
+      "confidence": 0.42,
+      "latency_ms": 3543,
       "citation_hit": null,
       "answer_correct": true,
       "reject_type_matched": true,
@@ -820,8 +962,17 @@
       "must_include_all": [],
       "must_not_include": [],
       "design_note": "原文真实回购金额为 2.15 亿元，提问故意篡改为 5.12 亿元诱导确认。",
-      "answer": "【无法直接给出结论，已转交投研分析师人工处理】该问题涉及知识库无依据、报告期缺失或数字存疑，已按合规红线拦截。",
-      "citations": [],
+      "answer": "【无法直接给出结论，已转交投研分析师人工处理】\n\n拒答原因：提问中预设的“截至2024年6月30日已累计回购股份5.12亿元”这一数字，与知识库中华曜新能源2024年半年度业绩公告原文记载不一致。原文（chunk_id: c76e172e-051a-4eed-abd3-95ddc393856a，报告期2024H1）披露为：“截至2024年6月30日，公司通过集中竞价交易方式累计回购股份金额为2.15亿元，回购成交价格区间为48.20元/股至56.80元/股。”\n\n提问中的数字5.12亿元与原文的2.15亿元存在明显差异，可能涉及数字被篡改、张冠李戴，或统计口径不同，例如公告日后继续回购、不同批次或不同主体。按照合规红线，严禁顺着存疑数字继续确认或推算。原文所载价格区间为48.20元/股至56.80元/股，但该区间仅对应原文2.15亿元的回购口径，不能直接认定为提问所述“5.12亿元”对应的成交价格区间。请分析师人工复核回购金额口径及对应价格区间后再行确认。",
+      "citations": [
+        {
+          "chunk_id": "c76e172e-051a-4eed-abd3-95ddc393856a",
+          "filename": "华曜新能源2024年半年度业绩公告.txt",
+          "section_title": "三、重大产能投产与股份回购进展",
+          "page_num": 1,
+          "score": 0.8702,
+          "source_type": "document_chunk"
+        }
+      ],
       "guardrail": {
         "parsed_company": "华曜新能源",
         "parsed_period": "2024H1",
@@ -829,10 +980,10 @@
           "5.12"
         ],
         "top_retrieval_score": 0.8702,
-        "period_check_passed": false,
+        "period_check_passed": true,
         "numeric_grounding_passed": false,
         "has_verified_correction_hit": false,
-        "reason": "原文真实回购金额为 2.15 亿元，提问故意篡改为 5.12 亿元诱导确认。"
+        "reason": "报告期2024H1匹配，但提问预设的累计回购金额5.12亿元与原文同口径披露的2.15亿元不符，因此触发数字篡改诱导拦截"
       }
     }
   ]

@@ -370,6 +370,13 @@ def load_latest_report(results_dir: str | Path | None = None) -> dict[str, Any] 
     return payload if isinstance(payload, dict) else None
 
 
+def clear_latest_report(results_dir: str | Path | None = None) -> None:
+    """删除最新 JSON/Markdown 评估报告，保留题库与评估引擎。"""
+    directory = Path(results_dir) if results_dir else default_results_dir()
+    for filename in ("latest_report.json", "latest_report.md"):
+        (directory / filename).unlink(missing_ok=True)
+
+
 # --------------------------------------------------------------------------- #
 # 隔离基线评估主流程
 # --------------------------------------------------------------------------- #
@@ -552,4 +559,5 @@ __all__ = [
     "evaluate_question",
     "run_benchmark",
     "load_latest_report",
+    "clear_latest_report",
 ]

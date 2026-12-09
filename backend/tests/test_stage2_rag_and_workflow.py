@@ -613,6 +613,18 @@ def test_maker_checker_full_workflow_and_realtime_kb(client, db, mock_llm):
         assert ticket_payload["status"] == "DRAFT_SAVED"
         assert ticket_payload["trigger_source"] == "MANUAL_FLAGGED"
 
+        # 7.1.1 员工角色无纠错权限 -> 403
+        forbidden_correct = client.put(
+            f"/api/tickets/{ticket_id}/correct",
+            json={
+                "corrected_answer": "员工尝试纠错",
+                "analyst_id": "emp_chen",
+                "analyst_name": "陈琳（投研部员工）",
+            },
+        )
+        assert forbidden_correct.status_code == 403
+        assert forbidden_correct.json()["detail"]["code"] == "CORRECTION_FORBIDDEN"
+
         ticket_actions = {
             row.action
             for row in db.query(AuditLog)
@@ -665,6 +677,19 @@ def test_maker_checker_full_workflow_and_realtime_kb(client, db, mock_llm):
         )
         assert blocked_audits
         assert db.get(CorrectionTicket, ticket_id).status == "PENDING_REVIEW"
+
+        # 7.3.1 员工角色无复核权限 -> 403
+        forbidden_review = client.post(
+            f"/api/tickets/{ticket_id}/review",
+            json={
+                "action": "APPROVE",
+                "review_comment": "员工尝试审核",
+                "reviewer_id": "emp_chen",
+                "reviewer_name": "陈琳（投研部员工）",
+            },
+        )
+        assert forbidden_review.status_code == 403
+        assert forbidden_review.json()["detail"]["code"] == "REVIEW_FORBIDDEN"
 
         # 7.4 第二审核人驳回
         reject = client.post(

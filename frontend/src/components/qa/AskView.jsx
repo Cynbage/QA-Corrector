@@ -7,12 +7,9 @@ import {
   ChevronRight,
   CircleDot,
   Clock3,
-  Database,
   Loader2,
   RefreshCw,
-  Search,
   ShieldAlert,
-  ShieldCheck,
   Sparkles,
   Wand2,
 } from "lucide-react";
@@ -21,6 +18,7 @@ import {
   DEMO_QUESTIONS,
   REJECT_REASON_LABELS,
   TICKET_STATUS_META,
+  hasCorrectionPermission,
 } from "../../constants";
 import { confidenceTone, formatTimeShort, toPercent, truncate } from "../../utils/format";
 import AnswerCard from "./AnswerCard";
@@ -65,6 +63,7 @@ export default function AskView({
   const [error, setError] = useState(null);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [correctionTarget, setCorrectionTarget] = useState(null);
+  const canCorrect = hasCorrectionPermission(actor);
   const resultRef = useRef(null);
   const lastExternalNonce = useRef(0);
 
@@ -151,7 +150,10 @@ export default function AskView({
   };
 
   const showCorrection = (target) => {
-    if (!target) return;
+    if (!target || !canCorrect) {
+      if (target) toast.error("无纠错权限", "仅高级行业分析师张工可以发起人工纠错。");
+      return;
+    }
     setCorrectionTarget({
       ...target,
       guardrail: target.guardrail || {},
@@ -160,47 +162,6 @@ export default function AskView({
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-2xl bg-slate-900 px-6 py-6 text-white shadow-float sm:px-8">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 82% 12%, rgba(99,102,241,0.45), transparent 34%), radial-gradient(circle at 12% 100%, rgba(14,165,233,0.22), transparent 32%)",
-          }}
-        />
-        <div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <div>
-            <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-indigo-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Controlled Agentic RAG
-            </div>
-            <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
-              让每一个投研结论，都有原文可查
-            </h2>
-            <p className="mt-1.5 max-w-2xl text-xs leading-6 text-slate-400">
-              本地 BAAI/bge-small-zh-v1.5 混合检索 + DeepSeek 证据核验 + 三层防幻觉护栏；
-              遇到超期、篡改或知识库缺失时，系统明确拒答并自动转人工复核。
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { icon: Search, text: "Dense + BM25" },
-              { icon: ShieldCheck, text: "三层护栏" },
-              { icon: Database, text: "原文逐字溯源" },
-              { icon: BookOpenCheck, text: "权威纠错优先" },
-            ].map((item) => (
-              <span
-                key={item.text}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-medium text-slate-300"
-              >
-                <item.icon size={12} className="text-indigo-300" />
-                {item.text}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -417,6 +378,7 @@ export default function AskView({
           <AnswerCard
             result={result}
             actor={actor}
+            canCorrect={canCorrect}
             onOpenTicket={onOpenTicket}
             onCorrect={showCorrection}
             onCopy={handleCopy}
@@ -432,7 +394,9 @@ export default function AskView({
               最近问答历史
             </h3>
             <p className="mt-0.5 text-[11px] text-slate-400">
-              任意历史记录均可标记错误并进入人工纠错闭环
+              {canCorrect
+                ? "仅高级行业分析师可发起纠错；点击历史记录可回看与查看工单"
+                : "当前角色为只读提问者，可回看与查看工单；纠错需切换高级行业分析师"}
             </p>
           </div>
           <button
@@ -519,14 +483,16 @@ export default function AskView({
                         查看工单
                       </button>
                     ) : null}
-                    <button
-                      type="button"
-                      className="btn-secondary btn-sm"
-                      onClick={() => showCorrection(item)}
-                    >
-                      <AlertTriangle size={12} />
-                      标记错误
-                    </button>
+                    {canCorrect ? (
+                      <button
+                        type="button"
+                        className="btn-secondary btn-sm"
+                        onClick={() => showCorrection(item)}
+                      >
+                        <AlertTriangle size={12} />
+                        标记错误
+                      </button>
+                    ) : null}
                   </div>
                 </div>
               );

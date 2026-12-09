@@ -189,7 +189,7 @@ function CitationCard({ citation }) {
   );
 }
 
-export default function AnswerCard({ result, actor, onOpenTicket, onCorrect, onCopy }) {
+export default function AnswerCard({ result, actor, canCorrect = false, onOpenTicket, onCorrect, onCopy }) {
   if (!result) return null;
 
   const isAnswer = result.decision === "ANSWER";
@@ -292,7 +292,7 @@ export default function AnswerCard({ result, actor, onOpenTicket, onCorrect, onC
           hint={
             guardrail.claim_numbers_in_query?.length
               ? `提问主张：${guardrail.claim_numbers_in_query.join(" / ")}`
-              : "逐字比对馆藏原文"
+              : "逐字比对投研文档原文"
           }
         />
       </div>
@@ -379,14 +379,16 @@ export default function AnswerCard({ result, actor, onOpenTicket, onCorrect, onC
             <Copy size={13} />
             复制回答
           </button>
-          <button
-            type="button"
-            className="btn-secondary btn-sm"
-            onClick={() => onCorrect?.(result)}
-          >
-            <AlertTriangle size={13} />
-            标记错误 / 人工纠错
-          </button>
+          {canCorrect ? (
+            <button
+              type="button"
+              className="btn-secondary btn-sm"
+              onClick={() => onCorrect?.(result)}
+            >
+              <AlertTriangle size={13} />
+              标记错误 / 人工纠错
+            </button>
+          ) : null}
         </div>
       </div>
     </section>

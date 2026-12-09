@@ -26,6 +26,9 @@ os.environ["DATABASE_URL"] = (
     f"sqlite:///{(TEST_DATA_DIR / 'test_app.db').as_posix()}"
 )
 os.environ["EVAL_RESULTS_DIR"] = str(TEST_DATA_DIR / "eval_results")
+# 测试环境显式关闭真实 Key，避免开发者本地 .env 影响确定性断言
+os.environ["DEEPSEEK_API_KEY"] = ""
+os.environ["DEEPSEEK_MODEL"] = "deepseek-chat"
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
 

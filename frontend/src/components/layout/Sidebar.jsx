@@ -2,10 +2,8 @@ import {
   Activity,
   BarChart3,
   Database,
-  Layers,
   MessageSquareText,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -78,33 +76,12 @@ function NavItem({ item, active, badgeCount, onClick }) {
 }
 
 export default function Sidebar({ activeView, onNavigate, health, pendingTotal }) {
-  const stats = health?.stats;
   const online = Boolean(health);
   const llmConfigured = Boolean(health?.llm_configured);
 
   return (
     <aside className="flex w-64 shrink-0 flex-col bg-slate-900 text-slate-100">
-      <div className="flex items-center gap-3 px-5 pb-5 pt-6">
-        <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-500 to-sky-400 shadow-lg shadow-indigo-950/40">
-          <ShieldCheck size={22} className="text-white" />
-          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-slate-900 bg-emerald-400" />
-        </div>
-        <div>
-          <p className="text-[15px] font-semibold tracking-wide text-white">澄明投研</p>
-          <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.22em] text-slate-500">
-            Compliance Research
-          </p>
-        </div>
-      </div>
-
-      <div className="px-5 pb-3">
-        <div className="flex items-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2">
-          <Sparkles size={13} className="text-indigo-300" />
-          <span className="text-[11px] text-slate-400">受控 Agentic RAG · 三层护栏</span>
-        </div>
-      </div>
-
-      <nav className="flex-1 overflow-y-auto px-3 py-3">
+      <nav className="flex-1 overflow-y-auto px-3 pb-3 pt-6">
         <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
           工作台导航
         </p>
@@ -137,32 +114,6 @@ export default function Sidebar({ activeView, onNavigate, health, pendingTotal }
             {online ? "系统连接正常" : "服务连接中"}
           </span>
           <Activity size={14} className={online ? "text-emerald-400" : "text-rose-400"} />
-        </div>
-        <div className="mt-3 space-y-2 text-[11px] text-slate-400">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5">
-              <Database size={12} /> 馆藏文档
-            </span>
-            <span className="font-semibold tabular-nums text-slate-200">
-              {stats?.document_count ?? "—"}
-            </span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5">
-              <Layers size={12} /> 知识切片
-            </span>
-            <span className="font-semibold tabular-nums text-slate-200">
-              {stats?.active_chunk_count ?? "—"}
-            </span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck size={12} /> 权威纠错
-            </span>
-            <span className="font-semibold tabular-nums text-violet-300">
-              {stats?.verified_correction_count ?? "—"}
-            </span>
-          </div>
         </div>
         <div className="mt-3 border-t border-white/10 pt-3">
           <div className="flex items-center justify-between text-[10px]">
