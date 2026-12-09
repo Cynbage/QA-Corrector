@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -19,7 +20,11 @@ from app.services.llm_client import (
     LLMNotConfiguredError,
     get_llm_client,
 )
-from app.services.rag_service import parse_query_features
+from app.services.rag_service import (
+    _period_present,
+    extract_financial_numbers,
+    parse_query_features,
+)
 
 KNOWN_COMPANIES = ["星海科技", "华曜新能源", "宏远消费行业", "锦川乳业"]
 VERIFIED_DOC_ID = "doc_verified_corrections"
@@ -196,7 +201,84 @@ def test_parse_query_features_contract():
 
 
 # --------------------------------------------------------------------------- #
-# 2. LLMClient JSON 解析与网络重试
+# 2. 后置数字护栏边界：排版序号 / 计数词豁免
+# --------------------------------------------------------------------------- #
+def test_numeric_guardrail_exempts_list_markers_and_counting_words():
+    text = (
+        "根据研报，主要风险包括：\n"
+        "1. 原材料价格大幅波动风险；\n"
+        "2. 终端消费复苏不及预期风险；\n"
+        "3. 渠道促销费用投放加剧风险。\n"
+        "公司从3个方面、3项风险、3点、3条及前3季度数据进行了分析，"
+        "实现营业收入42.60亿元，同比增长18.50%，研发费用4.82亿元。"
+    )
+    numbers = extract_financial_numbers(text)
+    assert numbers == ["42.60", "18.50", "4.82"]
+    assert not {"1", "2", "3"} & set(numbers)
+
+    # 真实财务单位绝不能被计数词规则误伤
+    assert extract_financial_numbers("毛利率提升3个百分点，营业收入3.5亿元") == [
+        "3",
+        "3.5",
+    ]
+    assert extract_financial_numbers("每10股派发3.50元，同比增长3倍") == ["3.50", "3"]
+
+
+def test_ask_multipoint_markdown_answer_not_blocked(client, db, mock_llm):
+    question = (
+        "星海科技2024年前三季度（1-9月）实现的营业收入和归母净利润分别是多少？"
+        "同比增速各为多少？"
+    )
+    _hit, chunk, _document = _top_candidate(db, question)
+    mock_llm.response = _llm_answer(
+        [chunk.id],
+        "根据《星海科技2024年第三季度报告》，核心数据如下：\n"
+        "1. 实现营业收入42.60亿元，同比增长18.50%；\n"
+        "2. 实现归母净利润6.15亿元，同比增长22.40%；\n"
+        "3. 研发费用4.82亿元，研发费用率11.31%。\n"
+        "以上数据均可在原文逐字核验。",
+    )
+    response = _ask(client, question, create_ticket_on_reject=False)
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["decision"] == "ANSWER"
+    assert payload["guardrail"]["numeric_grounding_passed"] is True
+    assert payload["confidence"] >= 0.65
+
+
+def test_verified_correction_period_exemption_requires_match_or_high_dense():
+    def _candidate(source_type: str, report_period: str | None, dense: float):
+        return {
+            "chunk": SimpleNamespace(
+                report_period=report_period,
+                source_type=source_type,
+            ),
+            "document": SimpleNamespace(doc_type="financial_report"),
+            "hit": {"dense_score": dense},
+        }
+
+    question = "星海科技2024年全年的营业收入是多少？"
+    low_relevance_other_period = _candidate("verified_correction", "2023FY", 0.60)
+    high_relevance_other_period = _candidate("verified_correction", "2023FY", 0.80)
+    same_period_low_relevance = _candidate("verified_correction", "2024FY", 0.10)
+    normal_chunk_same_period = _candidate("document_chunk", "2024FY", 0.10)
+
+    assert (
+        _period_present("2024FY", [low_relevance_other_period], question) is False
+    )
+    assert (
+        _period_present("2024FY", [high_relevance_other_period], question) is True
+    )
+    assert (
+        _period_present("2024FY", [same_period_low_relevance], question) is True
+    )
+    assert (
+        _period_present("2024FY", [normal_chunk_same_period], question) is True
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 3. LLMClient JSON 解析与网络重试
 # --------------------------------------------------------------------------- #
 class _FakeResponse:
     status_code = 200

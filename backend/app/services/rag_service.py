@@ -84,6 +84,12 @@ REJECTION_HEADER = "【无法直接给出结论，已转交投研分析师人工
 _NUMBER_RE = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 
 _MASK_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # Markdown 有序列表行首序号（"1. xxx" / "2．xxx"），避免把排版序号当成财务数字
+    re.compile(r"(?m)^[ \t]*\d{1,2}\.[ \t]+"),
+    re.compile(r"(?m)^[ \t]*\d{1,2}．(?!\d)"),
+    # 非金额类条目计数短语（3个方面 / 3项风险 / 3点 / 3条 / 前3季度）
+    re.compile(r"(?<![\d.])\d{1,2}\s*(?:个方面|项风险|个要点|项措施|个维度|个层面|点|条)"),
+    re.compile(r"前\s*\d{1,2}\s*季度"),
     re.compile(r"\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日"),
     re.compile(r"\d{1,2}\s*月\s*\d{1,2}\s*日"),
     re.compile(r"\d{1,2}\s*[-—–~～至－]\s*\d{1,2}\s*月"),
@@ -345,7 +351,12 @@ def _period_present(
         if chunk.report_period == period:
             return True
         if chunk.source_type == "verified_correction":
-            return True
+            # 权威纠错仅在报告期精确匹配或高相关（dense >= 0.75）时豁免跨期拦截，
+            # 避免低相关的其他报告期纠错条目干扰当前问题的时期核验。
+            dense_score = float(candidate["hit"].get("dense_score", 0.0) or 0.0)
+            if dense_score >= 0.75:
+                return True
+            continue
         # 研报类文档的“年度策略”是对 2024 年全年的预测，仅在预测/评级/研报语境下豁免误报
         if document.doc_type == "research_report" and any(
             keyword in question for keyword in ("研报", "策略", "预测", "预计", "评级", "目标价")
