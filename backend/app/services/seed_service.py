@@ -253,6 +253,21 @@ def _reset_all(db, hybrid_index: HybridIndex) -> None:  # noqa: ANN001
     hybrid_index.clear()
 
 
+def _restore_deleted_seed_document(db, document: Document) -> bool:  # noqa: ANN001
+    """恢复被软删除的种子文档：优先重新激活既有切片，无切片则返回 False 供重新导入。"""
+    chunks = db.query(Chunk).filter(Chunk.document_id == document.id).all()
+    if not chunks:
+        db.delete(document)
+        db.commit()
+        return False
+    for chunk in chunks:
+        chunk.is_active = True
+    document.status = "indexed"
+    document.chunk_count = len(chunks)
+    db.commit()
+    return True
+
+
 def seed_corpus(
     db,
     hybrid_index: HybridIndex,
@@ -269,7 +284,13 @@ def seed_corpus(
             db.query(Document).filter(Document.filename == spec.filename).first()
         )
         if existing is not None:
-            continue
+            if existing.status != "deleted":
+                continue
+            # 软删除的种子文档允许通过 /api/documents/seed 恢复激活
+            if _restore_deleted_seed_document(db, existing):
+                created_count += 1
+                continue
+            # 切片已不存在：先前已删除文档记录，继续走下方重新导入流程
 
         parsed, drafts = parse_and_chunk(
             path,

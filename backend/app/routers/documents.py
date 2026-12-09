@@ -184,6 +184,7 @@ async def upload_document(
 def list_documents(db: Session = Depends(get_db)) -> list[DocumentOut]:
     documents = (
         db.query(Document)
+        .filter(Document.status != "deleted")
         .order_by(Document.created_at.desc(), Document.id.asc())
         .all()
     )
@@ -230,6 +231,7 @@ def delete_document(
         chunk.is_active = False
     before_chunk_count = document.chunk_count
     document.chunk_count = 0
+    document.status = "deleted"
     db.commit()
 
     removed_from_index = get_hybrid_index().remove_document_chunks(db, doc_id)
@@ -246,8 +248,12 @@ def delete_document(
         actor_id=actor_id,
         actor_name=actor_name,
         actor_role="ANALYST",
-        before_state={"chunk_count": before_chunk_count, "is_active": True},
-        after_state={"chunk_count": 0, "is_active": False},
+        before_state={
+            "chunk_count": before_chunk_count,
+            "is_active": True,
+            "status": "indexed",
+        },
+        after_state={"chunk_count": 0, "is_active": False, "status": "deleted"},
     )
     return DeleteDocumentResponse(
         doc_id=document.id,

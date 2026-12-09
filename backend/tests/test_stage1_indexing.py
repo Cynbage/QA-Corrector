@@ -18,8 +18,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.config import SEED_DOCS_DIR, settings
-from app.database import SessionLocal
-from app.main import app
 from app.models import AuditLog, Chunk, CorrectionTicket, Document, QaLog
 from app.services.embedder import get_embedder
 from app.services.hybrid_index import (
@@ -52,25 +50,8 @@ SEED_SPECS = {spec.filename: spec for spec in SEED_DOCUMENTS}
 
 
 # --------------------------------------------------------------------------- #
-# fixtures / helpers
+# helpers（client / db fixture 统一由 conftest.py 提供）
 # --------------------------------------------------------------------------- #
-@pytest.fixture(scope="session")
-def client() -> TestClient:
-    """启动 FastAPI 应用（lifespan 内自动建表并初始化预置语料与索引）。"""
-    with TestClient(app) as test_client:
-        yield test_client
-
-
-@pytest.fixture()
-def db():
-    session = SessionLocal()
-    try:
-        yield session
-    finally:
-        session.rollback()
-        session.close()
-
-
 def _active_chunks(db) -> list[Chunk]:
     return db.query(Chunk).filter(Chunk.is_active.is_(True)).all()
 

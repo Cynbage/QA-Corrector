@@ -12,6 +12,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import pytest
+
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_DIR.parent
 
@@ -24,6 +26,30 @@ os.environ["DATABASE_URL"] = (
     f"sqlite:///{(TEST_DATA_DIR / 'test_app.db').as_posix()}"
 )
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
+
+
+@pytest.fixture(scope="session")
+def client():
+    """整个测试会话共享的 FastAPI TestClient（lifespan 首次启动时初始化语料与索引）。"""
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+@pytest.fixture()
+def db():
+    """独立数据库会话（测试间共享同一 SQLite 库）。"""
+    from app.database import SessionLocal
+
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.rollback()
+        session.close()
 
 
 def pytest_sessionfinish(session, exitstatus) -> None:  # noqa: ARG001

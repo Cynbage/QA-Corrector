@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from .config import settings
 from .database import Base, SessionLocal, engine, get_db
 from .models import Chunk, CorrectionTicket, Document
-from .routers import documents
+from .routers import documents, qa, tickets
 from .schemas import HealthResponse, HealthStats
 from .services.hybrid_index import get_hybrid_index
 from .services.seed_service import seed_corpus
@@ -28,9 +28,14 @@ async def lifespan(_app: FastAPI):
     index = get_hybrid_index()
     db = SessionLocal()
     try:
-        document_count = db.query(func.count(Document.id)).scalar() or 0
+        document_count = (
+            db.query(func.count(Document.id))
+            .filter(Document.status != "deleted")
+            .scalar()
+            or 0
+        )
         if document_count == 0:
-            logger.info("数据库暂无文档，开始初始化预置投研语料库并构建混合索引……")
+            logger.info("数据库暂无有效文档，开始初始化预置投研语料库并构建混合索引……")
             seed_corpus(db, index)
         else:
             synced = index.sync_with_db(db)
@@ -55,12 +60,20 @@ app.add_middleware(
 )
 
 app.include_router(documents.router)
+app.include_router(qa.router)
+app.include_router(tickets.router)
+app.include_router(tickets.audit_router)
 
 
 @app.get("/api/health", response_model=HealthResponse, tags=["system"])
 def health_check(db: Session = Depends(get_db)) -> HealthResponse:
     """健康检查与系统统计（严格对齐 Spec 01 4.1 响应格式）。"""
-    document_count = db.query(func.count(Document.id)).scalar() or 0
+    document_count = (
+        db.query(func.count(Document.id))
+        .filter(Document.status != "deleted")
+        .scalar()
+        or 0
+    )
     active_chunk_count = (
         db.query(func.count(Chunk.id))
         .filter(Chunk.is_active.is_(True))
